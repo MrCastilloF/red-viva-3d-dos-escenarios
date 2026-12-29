@@ -33,10 +33,10 @@
     "notas": "En <=620 los AP tienen etiqueta oculta hasta seleccionar; se comprueba que se puede tocar en el canvas y aparece su etiqueta. En <=350 el caption oculta solo su subtitulo para no tapar las etiquetas de borde; el texto completo sigue en la historia."
   },
   "qa_live_github_pages": {
-    "ok": true, "checks_ok": 10, "checks_total": 10, "fallos": 0,
+    "ok": true, "checks_ok": 20, "checks_total": 20, "fallos": 0,
     "url": "https://mrcastillof.github.io/red-viva-3d-dos-escenarios/",
-    "verificado": ["A carga con 18 nodos, 19 enlaces, 4 pasos y BOM 9", "fuentes locales y tipografia aplicadas", "clic real en escenario B", "19 nodos, 24 enlaces y 5 pasos", "paso Riesgo B con alerta de punto unico", "BOM modal con 9 filas y sin precios", "7 notas de fuentes", "movil A sin overflow y 9 etiquetas", "cero errores JS, consola y peticiones"],
-    "archivos_identicos_al_build_local": ["index.html", "topologia.css", "app.js", "datos.js", "README.md", "assets/fonts/bricolage-grotesque-latin.woff2", "assets/capturas/02-escenario-b.png", "assets/capturas/qa.json"]
+    "verificado": ["A carga con 18 nodos, 19 enlaces, 4 pasos y el boton de diagrama oculto", "fuentes locales cargadas", "sin overflow horizontal a 1440", "clic real en B: 19 nodos, 24 enlaces y 5 pasos", "boton Ver diagrama v2 visible sin desplazar la ficha", "clic real abre el dialogo del diagrama", "lamina mejorada cargada a 2400x3200", "dialogo dentro del viewport y lamina desplazable", "enlaces a lamina mejorada y original recibido", "ambos destinos responden 200 image/png", "Escape cierra el diagrama", "paso Riesgo B con alerta de punto unico", "BOM modal con 9 filas, 5 columnas y sin importes", "movil A sin overflow, caption dentro y AP ocultas", "tocar un AP en el canvas lo selecciona y muestra su etiqueta", "movil B con boton visible y sin overflow", "cero errores JS, consola y peticiones"],
+    "archivos_identicos_al_build_local": ["index.html", "topologia.css", "app.js", "datos.js", "README.md", "assets/referencia/diseno-v2-mejorado.png", "assets/referencia/diseno-v2.png", "source/diagrama-v2-mejorado.html", "assets/capturas/10-diagrama-v2-modal.png"]
   },
   "contraste_AA": {
     "ink_sobre_papel": 13.67, "ink_soft_sobre_papel": 8.63, "muted_sobre_peor_gradiente": 5.04,
