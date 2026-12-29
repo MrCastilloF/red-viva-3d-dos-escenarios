@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f1e9db">
+  <title>RED VIVA · Topología 3D en dos escenarios</title>
+  <meta name="description" content="Dos topologías de red en 3D con el mismo BOM Fortinet: lectura por pisos y diseño v2 con un único FortiSwitch PoE para nueve FortiAP-241K. Demo interactiva, autocontenida y anonimizada.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='10' fill='%23f4ede0'/%3E%3Cpath d='M22 8 35 28H9L22 8Zm0 0v14m0 0-9 11m9-11 9 11M13 22h18' fill='none' stroke='%23271d17' stroke-width='1.5'/%3E%3Ccircle cx='22' cy='22' r='3.3' fill='%23b64c2e'/%3E%3Ccircle cx='22' cy='8' r='2.6' fill='%23271d17'/%3E%3Ccircle cx='9' cy='28' r='2.6' fill='%23271d17'/%3E%3Ccircle cx='35' cy='28' r='2.6' fill='%23271d17'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./topologia.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three.module.js",
+      "three/addons/": "./vendor/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="ambient ambient-a" aria-hidden="true"></div>
+  <div class="ambient ambient-b" aria-hidden="true"></div>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 44 44" role="img">
+            <circle cx="22" cy="22" r="18.5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M22 10 34 29H10L22 10Zm0 0v12m0 0-8.5 12M22 22l8.5 12M13 23h18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+            <circle cx="22" cy="22" r="3.1" fill="currentColor"/>
+            <circle cx="22" cy="10" r="1.9" fill="currentColor"/>
+            <circle cx="10" cy="29" r="1.9" fill="currentColor"/>
+            <circle cx="34" cy="29" r="1.9" fill="currentColor"/>
+          </svg>
+        </span>
+        <div class="brand-copy">
+          <strong>RED<span>VIVA</span></strong>
+          <small>TOPOLOGÍA 3D · BOM COMPLETO</small>
+        </div>
+      </div>
+      <div class="topbar-center" aria-hidden="true">
+        <span class="topbar-rule"></span>
+        <span>DOS ESCENARIOS · MISMA RED · MIRAR PARA COMPARAR</span>
+      </div>
+      <div class="top-actions">
+        <button class="btn ghost" id="btnBomTop" type="button" title="Abrir el BOM completo" aria-label="Abrir el BOM completo">
+          <svg class="ico" aria-hidden="true"><use href="#i-list"/></svg><span>BOM completo</span>
+        </button>
+        <button class="btn ghost" id="btnReset" type="button" title="Volver a la vista general" aria-label="Volver a la vista general">
+          <svg class="ico" aria-hidden="true"><use href="#i-reset"/></svg><span>Vista general</span>
+        </button>
+        <button class="btn play" id="btnPlay" type="button" aria-pressed="false" aria-label="Reproducir recorrido" title="Reproducir recorrido (Espacio)">
+          <svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg>
+          <svg class="ico ico-pause" aria-hidden="true"><use href="#i-pause"/></svg>
+          <span id="btnPlayText">Reproducir recorrido</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="sidebar sidebar-left" aria-label="Presentación, escenarios y claves del mapa">
+        <div class="intro">
+          <h1>Una red.<br><em>Dos<br>escenarios.</em></h1>
+          <p class="lede">El mismo BOM de 17 equipos activos, contado de dos formas. Cambia de escenario y mira qué se mueve: el borde WAN, el núcleo, los accesos y el punto donde se concentra el riesgo.</p>
+          <p class="intro-note"><span></span>TOPOLOGÍA DE RED EN 3D · BOM V1.0</p>
+        </div>
+
+        <section class="panel scenario-panel" aria-labelledby="scenarioTitle">
+          <div class="panel-head">
+            <h2 id="scenarioTitle"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg>Escenario</h2>
+            <span class="count" id="scenarioBadge">A · B</span>
+          </div>
+          <div class="scenario-list" id="scenarioList" role="group" aria-label="Elegir escenario de topología"></div>
+          <p class="micro">Mismo BOM: 9 líneas · 17 equipos activos · 32 unidades. Cámbialo cuando quieras.</p>
+        </section>
+
+        <section class="panel legend-panel" aria-labelledby="legendTitle">
+          <div class="panel-head">
+            <h2 id="legendTitle"><svg class="ico" aria-hidden="true"><use href="#i-sliders"/></svg>Claves del mapa</h2>
+            <span class="count soft" id="legendCount">5</span>
+          </div>
+          <div class="legend" id="legendList" aria-label="Tipos de enlace"></div>
+          <p class="micro" id="legendNote">Las líneas punteadas señalan supuestos o elementos fuera del BOM. Arrastra la escena para orbitar.</p>
+          <button class="text-link" id="btnNotes" type="button"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg>Supuestos, fuentes y límites</button>
+        </section>
+      </aside>
+
+      <section class="viewport" id="viewport" aria-label="Escena 3D interactiva de la topología de red">
+        <canvas id="scene" aria-label="Topología de red en tres dimensiones. Arrastra para orbitar, usa la rueda para acercar y selecciona equipos o etiquetas para explorar."></canvas>
+        <div class="vignette" aria-hidden="true"></div>
+        <div class="hud-top">
+          <span class="live-chip"><i></i>MAQUETA CONCEPTUAL · CASO ANONIMIZADO</span>
+          <span class="live-chip chip-count"><i></i><span id="hudCounts">17 EQUIPOS · 9 AP · 12 MESES</span></span>
+        </div>
+        <span class="hud-hint"><svg class="ico" aria-hidden="true"><use href="#i-orbit"/></svg>ARRASTRA · ORBITA · ACERCA</span>
+        <div class="alert-chip" id="alertChip" role="status" hidden></div>
+        <div class="scene-label" id="sceneCaption" aria-live="polite">
+          <span class="scene-step" id="captionStep">A · 01 / 04</span>
+          <div><strong id="captionTitle">El mapa de la red por pisos</strong><small id="captionSub">Cuatro niveles ilustrativos y el mismo BOM de siempre</small></div>
+        </div>
+        <div class="labels" id="labels" role="group" aria-label="Equipos de la topología"></div>
+        <div class="loader" id="loader" role="status" aria-live="polite">
+          <div class="loader-core">
+            <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M22 9 34 29H10L22 9Zm0 0v13m0 0-8 11m8-11 8 11M14 23h16" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            <p>DIBUJANDO LA TOPOLOGÍA</p>
+            <div class="loader-bar"><span id="loaderBar"></span></div>
+            <small id="loaderPct">0 %</small>
+          </div>
+        </div>
+        <div class="error-box" id="errorBox" role="alert" hidden>
+          <strong>No se pudo iniciar la topología 3D.</strong>
+          <p>Sirve esta carpeta por HTTP local (<code>npm run serve</code> o <code>python -m http.server 4173</code>) y abre <code>http://localhost:4173</code>. Necesita WebGL.</p>
+        </div>
+      </section>
+
+      <aside class="sidebar sidebar-right" aria-label="Lectura del escenario y ficha del equipo">
+        <section class="panel story-panel" id="storyPanel" aria-live="polite">
+          <div class="story-top">
+            <span class="story-tag" id="storyTag">ESCENARIO A · POR PISOS</span>
+            <span class="story-index" id="storyIndex">A · 01 / 04</span>
+          </div>
+          <h2 id="storyTitle">La red, repartida por pisos</h2>
+          <p id="storyText">El mismo BOM de 17 equipos activos se organiza aquí como una red por pisos: MDF con perímetro y núcleo, tres niveles de acceso y nueve FortiAP-241K en grupos de tres.</p>
+          <div class="story-tags" id="storyTags"></div>
+          <div class="story-foot"><span class="pulse-dot"></span><span id="storyFoot">Flujos y posiciones ilustrativos · BOM v1.0</span></div>
+        </section>
+
+        <section class="panel scope-panel" id="scopePanel" aria-labelledby="scopeTitle">
+          <div class="panel-head">
+            <h2 id="scopeTitle"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg>Ficha rápida</h2>
+            <span class="count soft" id="scopeBadge">ESC. A</span>
+          </div>
+          <p class="scope-lead" id="scopeLead">Toca una etiqueta o un equipo para ver su papel en este escenario.</p>
+          <div class="scope-flow" id="scopeFlow" aria-hidden="true"><span>MISMO BOM</span><i></i><span>DOS LECTURAS</span></div>
+          <dl class="facts" id="factList"></dl>
+          <button class="btn bom-btn" id="btnBom" type="button"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg><span>Ver las 9 líneas del BOM</span></button>
+          <p class="micro" id="scopeFoot">Datos del BOM v1.0. La topología es una lectura conceptual, no un plano de implementación.</p>
+        </section>
+
+        <div class="credits">
+          <span>RED VIVA · TOPOLOGÍA 3D</span><span>Three.js · Todo local</span>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="timeline-wrap" aria-label="Recorrido guiado del escenario">
+      <div class="timeline-label"><span class="live-dot"></span><div><small>RECORRIDO</small><strong id="tourState">Explora libremente</strong></div></div>
+      <div class="timeline" id="timeline" role="group" aria-label="Pasos de lectura del escenario"></div>
+      <div class="timeline-progress" aria-hidden="true"><span id="tourProgress"></span></div>
+    </footer>
+  </div>
+
+  <dialog class="bom-dialog" id="bomDialog" aria-labelledby="bomTitle">
+    <div class="bom-dialog-head">
+      <div>
+        <p class="eyebrow"><span></span>CAPA TÉCNICA · SIN PRECIOS</p>
+        <h2 id="bomTitle">El BOM completo, línea por línea.</h2>
+        <p class="bom-lead">9 líneas · 17 equipos activos · 32 unidades · licenciamiento a 12 meses. El mismo BOM alimenta los dos escenarios.</p>
+      </div>
+      <button class="btn ghost" id="btnBomClose" type="button" aria-label="Cerrar BOM completo">Cerrar ✕</button>
+    </div>
+    <div class="bom-scroll">
+      <div class="bom-table-wrap"><table class="bom-table" id="bomTable">
+        <thead><tr><th>#</th><th>Producto</th><th>No. de parte</th><th>Cant.</th><th>Descripción oficial del BOM</th></tr></thead>
+        <tbody id="bomBody"></tbody>
+      </table></div>
+      <div class="bom-summary" id="bomSummary"></div>
+      <div class="bom-servicio" id="bomServicio"></div>
+      <div class="bom-notas" id="bomNotas"></div>
+    </div>
+  </dialog>
+
+  <dialog class="bom-dialog notes-dialog" id="notesDialog" aria-labelledby="notesTitle">
+    <div class="bom-dialog-head">
+      <div>
+        <p class="eyebrow"><span></span>TRAZABILIDAD · SIN INVENTAR ENLACES</p>
+        <h2 id="notesTitle">Lo que dice la fuente.<br>Lo que queda como supuesto.</h2>
+        <p class="bom-lead">Escenario A: lectura lógica por pisos del BOM v1.0. Escenario B: reconstrucción del diagrama v2 recibido como imagen.</p>
+      </div>
+      <button class="btn ghost" id="btnNotesClose" type="button" aria-label="Cerrar supuestos y fuentes">Cerrar ✕</button>
+    </div>
+    <div class="bom-scroll notes-scroll">
+      <ol class="source-notes" id="notesList"></ol>
+      <div class="source-legend">
+        <strong>Cómo leer los enlaces</strong>
+        <p>Un enlace es una relación lógica, no un trazado de cable. Los flujos de partículas son ilustrativos. El largo, la altura, la disposición y los colores no son datos de ingeniería. No se representan VLAN, direccionamiento, puertos, radios ni configuración.</p>
+      </div>
+      <p class="micro">Preservamos el nombre del cliente fuera de la interfaz, el repositorio y los metadatos. No hay precios.</p>
+    </div>
+  </dialog>
+
+  <svg class="svg-defs" aria-hidden="true">
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5Z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M5.5 8.5V4m0 0H10M5.5 4A9 9 0 1 1 4 15.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Zm-8.6 8.4L12 16l8.6-4.6M4 16.8 12 21l8-4.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M5 21v-7m0-3V3m7 18v-4m0-3V3m7 18v-9m0-3V3M2 11h6M9 14h6m4-2h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-orbit" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9" ry="4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v6c0 4.4 3.2 8 7.5 9 4.3-1 7.5-4.6 7.5-9V6L12 3Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m9 12 2.2 2.2L15.5 10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  </svg>
+  <noscript><p class="noscript">Esta demo necesita JavaScript para dibujar la topología 3D.</p></noscript>
+  <script>
+    if (location.protocol === 'file:') {
+      document.getElementById('loader').style.display = 'none';
+      document.getElementById('errorBox').hidden = false;
+    }
+  </script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

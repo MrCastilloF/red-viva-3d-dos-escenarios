@@ -1,0 +1,8 @@
+{
+  "name": "red-viva-3d-dos-escenarios",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "RED VIVA · Topología 3D en dos escenarios: el mismo BOM Fortinet como lectura por pisos y como diseño v2. Demo autocontenida y anonimizada.",
+  "scripts": { "serve": "node serve.mjs", "open": "node serve.mjs --open", "verify": "node scripts/verificar.mjs" }
+}
