@@ -25,6 +25,12 @@
     "resultado": "0 nodos activos fuera de viewport, 0 solapes de etiquetas activas, 0 choques con chips HUD visibles, 0 alertas sobre etiquetas activas, 0 overflow horizontal",
     "notas": "En <=620 los AP tienen etiqueta oculta hasta seleccionar; se comprueba que se puede tocar en el canvas y aparece su etiqueta."
   },
+  "qa_live_github_pages": {
+    "ok": true, "checks_ok": 10, "checks_total": 10, "fallos": 0,
+    "url": "https://mrcastillof.github.io/red-viva-3d-dos-escenarios/",
+    "verificado": ["A carga con 18 nodos, 19 enlaces, 4 pasos y BOM 9", "fuentes locales y tipografia aplicadas", "clic real en escenario B", "19 nodos, 24 enlaces y 5 pasos", "paso Riesgo B con alerta de punto unico", "BOM modal con 9 filas y sin precios", "7 notas de fuentes", "movil A sin overflow y 9 etiquetas", "cero errores JS, consola y peticiones"],
+    "archivos_identicos_al_build_local": ["index.html", "topologia.css", "app.js", "datos.js", "README.md", "assets/fonts/bricolage-grotesque-latin.woff2", "assets/capturas/02-escenario-b.png", "assets/capturas/qa.json"]
+  },
   "contraste_AA": {
     "ink_sobre_papel": 13.67, "ink_soft_sobre_papel": 8.63, "muted_sobre_peor_gradiente": 5.04,
     "dim_sobre_peor_gradiente": 4.60, "coral_sobre_papel_texto_grande": 4.29,

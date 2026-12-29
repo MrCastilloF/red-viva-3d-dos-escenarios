@@ -158,7 +158,7 @@ También funciona con `python -m http.server 4173` dentro de la carpeta. Debe ab
   **0 recortes, 0 solapes activos, 0 choques con chips/HUD**.
 - Rendimiento en reposo: **58–60 fps** en Edge headless con GPU a 1440×900; 115–135 draw calls y
   ~20–30 k triángulos según escenario. Sin postproceso pesado.
-- QA contra la URL publicada: título, fuentes, ambos escenarios, modal BOM y móvil.
+- QA contra la URL publicada: **10/10**, título, fuentes, ambos escenarios, paso Riesgo, modal BOM, notas y móvil.
 - Evidencias: [`assets/capturas/qa.json`](assets/capturas/qa.json) · [`contact-sheet.png`](assets/capturas/contact-sheet.png).
 
 ![RED VIVA · recorrido completo](assets/capturas/contact-sheet.png)
