@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1200">
+<title>Diseño v2 · topología de red y conectividad Wi-Fi · lámina mejorada</title>
+<style>
+  @font-face{font-family:"Bricolage Grotesque";font-weight:400 800;src:url("../assets/fonts/bricolage-grotesque-latin.woff2") format("woff2");font-display:swap}
+  @font-face{font-family:"Atkinson Hyperlegible Next";font-weight:400 700;src:url("../assets/fonts/atkinson-hyperlegible-next-latin.woff2") format("woff2");font-display:swap}
+  @font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;src:url("../assets/fonts/instrument-serif-400-italic-latin.woff2") format("woff2");font-display:swap}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;width:1200px;height:1600px;overflow:hidden;background:#f4eee2}
+  svg{display:block;width:1200px;height:1600px}
+  .tag{font:600 17px "Atkinson Hyperlegible Next",sans-serif;letter-spacing:.11em;fill:#8f3a22}
+  .title{font:800 50px/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.045em;fill:#271d17}
+  .sub{font:italic 30px "Instrument Serif",serif;fill:#655447}
+  .zone{font:700 23px "Bricolage Grotesque",sans-serif;letter-spacing:.06em;fill:#245e58}
+  .isp-label{font:700 26px "Bricolage Grotesque",sans-serif;fill:#271d17;text-anchor:middle}
+  .device-name{font:700 27px "Bricolage Grotesque",sans-serif;letter-spacing:-.025em;fill:#271d17;text-anchor:middle}
+  .device-model{font:600 17px "Atkinson Hyperlegible Next",sans-serif;fill:#655447;text-anchor:middle}
+  .device-note{font:600 17px "Atkinson Hyperlegible Next",sans-serif;fill:#8f3a22;text-anchor:middle}
+  .box{fill:#fffaf0;stroke:#271d17;stroke-width:2.7}
+  .box-risk{fill:#fbeee3;stroke:#8f3a22;stroke-width:3.2}
+  .accent-gate{fill:#b64c2e}.accent-core{fill:#a8782f}.accent-poe{fill:#b64c2e}.accent-border{fill:#2d706c}
+  .ports{fill:#271d17}
+  .ap-title{font:800 43px "Bricolage Grotesque",sans-serif;letter-spacing:-.035em;fill:#271d17;text-anchor:middle}
+  .ap-note{font:600 17px "Atkinson Hyperlegible Next",sans-serif;fill:#8f3a22;text-anchor:middle}
+  .call-kicker{font:700 14px "Atkinson Hyperlegible Next",sans-serif;letter-spacing:.11em}
+  .call-big{font:800 27px/1.12 "Bricolage Grotesque",sans-serif;letter-spacing:-.025em}
+  .call-small{font:400 18px "Atkinson Hyperlegible Next",sans-serif;line-height:1.32}
+  .legend{font:600 16px "Atkinson Hyperlegible Next",sans-serif;fill:#4c3d31}
+  .foot{font:400 15px "Atkinson Hyperlegible Next",sans-serif;fill:#655447}
+  .foot strong{font-weight:700;fill:#271d17}
+  .faint{stroke:#9c826c;stroke-width:1.4;opacity:.42}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1600" role="img" aria-labelledby="diagramTitle diagramDesc">
+  <title id="diagramTitle">Diseño v2 · topología de red y conectividad Wi‑Fi</title>
+  <desc id="diagramDesc">Dos ISP por SD-WAN a dos FortiGate. Cada FortiGate conecta con los dos FortiSwitch Core. Los dos Core se enlazan entre sí, bajan dos uplinks al único FortiSwitch PoE y dos uplinks a Borde 1 y Borde 3. El PoE alimenta los 9 FortiAP-241K, un enlace por AP. Borde 2 no tiene enlaces indicados.</desc>
+
+  <!-- paper + very quiet dotted lattice -->
+  <rect width="1200" height="1600" fill="#f4eee2"/>
+
+  <!-- folio -->
+  <text x="60" y="48" class="tag">ESCENARIO B · DISEÑO V2</text>
+  <text x="1140" y="48" class="tag" text-anchor="end">MISMO BOM · 17 EQUIPOS</text>
+  <text x="60" y="112" class="title">Topología de red y conectividad Wi‑Fi</text>
+  <text x="60" y="152" class="sub">Redibujo fiel del diagrama v2: mismos nodos, enlaces y notas de riesgo.</text>
+  <line x1="60" y1="177" x2="1140" y2="177" stroke="#271d17" stroke-width="2"/>
+
+  <!-- ============================ LINKS (behind devices) ==================== -->
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <!-- WAN: two ISP, four logical SD-WAN links -->
+    <g stroke="#aa7b2c" stroke-width="5">
+      <path d="M220 354 V392"/>
+      <path d="M660 354 V392"/>
+      <path d="M228 350 C 382 375 506 372 650 390"/>
+      <path d="M652 350 C 500 375 378 372 230 390"/>
+    </g>
+    <!-- FG to both Cores: four links (two direct, two crossed) -->
+    <g stroke="#2d706c" stroke-width="5">
+      <path d="M220 504 V544"/>
+      <path d="M660 504 V544"/>
+      <path d="M260 502 C 360 528 520 526 626 542"/>
+      <path d="M620 502 C 520 528 360 526 254 542"/>
+    </g>
+    <!-- Core-to-core and core-to-PoE -->
+    <g stroke="#b64c2e" stroke-width="6">
+      <path d="M410 596 H470"/>
+      <path d="M300 654 C 300 689 350 700 386 699"/>
+      <path d="M580 654 C 580 689 530 700 494 699"/>
+    </g>
+    <!-- Border uplinks: outer to Borde 3, inner to Borde 1 -->
+    <g stroke="#2d706c" stroke-width="5">
+      <path d="M86 654 V1333 H240"/>
+      <path d="M74 654 V1088 H240"/>
+      <path d="M774 654 V1088 H640"/>
+      <path d="M786 654 V1333 H640"/>
+    </g>
+    <!-- PoE to the AP block: one drawn trunk for nine Ethernet links -->
+    <path d="M440 803 V832" stroke="#b64c2e" stroke-width="7"/>
+  </g>
+
+  <!-- ============================ SD-WAN ZONE ============================== -->
+  <rect x="60" y="200" width="760" height="166" rx="26" fill="#e9efe8" stroke="#2d706c" stroke-width="2.4" stroke-dasharray="8 7"/>
+  <text x="440" y="236" class="zone" text-anchor="middle">SD-WAN</text>
+
+  <!-- ISP clouds: Material-style cloud path scaled in place -->
+  <g transform="translate(153 218) scale(4.6)">
+    <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z" fill="#fffaf0" stroke="#271d17" stroke-width=".58"/>
+  </g>
+  <text x="220" y="281" class="isp-label">ISP 1</text>
+  <g transform="translate(612 218) scale(4.6)">
+    <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z" fill="#fffaf0" stroke="#271d17" stroke-width=".58"/>
+  </g>
+  <text x="660" y="281" class="isp-label">ISP 2</text>
+
+  <!-- routers -->
+  <g transform="translate(178 324)">
+    <rect width="84" height="29" rx="7" fill="#fffaf0" stroke="#271d17" stroke-width="2.5"/>
+    <g fill="#aa7b2c"><circle cx="15" cy="14" r="2.5"/><circle cx="24" cy="14" r="2.5"/><circle cx="33" cy="14" r="2.5"/><circle cx="42" cy="14" r="2.5"/></g>
+    <rect x="55" y="9" width="19" height="11" rx="2" fill="none" stroke="#271d17" stroke-width="1.8"/>
+  </g>
+  <g transform="translate(618 324)">
+    <rect width="84" height="29" rx="7" fill="#fffaf0" stroke="#271d17" stroke-width="2.5"/>
+    <g fill="#aa7b2c"><circle cx="15" cy="14" r="2.5"/><circle cx="24" cy="14" r="2.5"/><circle cx="33" cy="14" r="2.5"/><circle cx="42" cy="14" r="2.5"/></g>
+    <rect x="55" y="9" width="19" height="11" rx="2" fill="none" stroke="#271d17" stroke-width="1.8"/>
+  </g>
+
+  <!-- ============================ DEVICES ================================== -->
+  <!-- reusable stylised ports (not a real port count) -->
+  <defs>
+    <g id="ports">
+      <g fill="#271d17">
+        <rect x="0" y="0" width="19" height="9" rx="2"/><rect x="24" y="0" width="19" height="9" rx="2"/>
+        <rect x="48" y="0" width="19" height="9" rx="2"/><rect x="72" y="0" width="19" height="9" rx="2"/>
+        <rect x="96" y="0" width="19" height="9" rx="2"/><rect x="120" y="0" width="19" height="9" rx="2"/>
+        <rect x="144" y="0" width="19" height="9" rx="2"/><rect x="168" y="0" width="19" height="9" rx="2"/>
+      </g>
+      <g fill="none" stroke="#271d17" stroke-width="1.8">
+        <rect x="204" y="-5" width="18" height="19" rx="2"/><rect x="228" y="-5" width="18" height="19" rx="2"/>
+      </g>
+    </g>
+    <g id="ap-icon">
+      <g fill="none" stroke="#b64c2e" stroke-width="3.4" stroke-linecap="round">
+        <path d="M-20 33 0 -28 20 33Z"/>
+        <path d="M-20 -12c-9-12-9-28 0-39M20 -12c9-12 9-28 0-39"/>
+        <path d="M-9 -12c-4-7-4-16 0-23M9 -12c4-7 4-16 0-23"/>
+      </g>
+      <circle cx="0" cy="-27" r="3.6" fill="#b64c2e"/>
+    </g>
+  </defs>
+
+  <!-- FortiGate primario / secundario -->
+  <g transform="translate(60 392)">
+    <rect width="320" height="112" rx="14" class="box"/>
+    <rect x="2" y="2" width="316" height="9" rx="4.5" class="accent-gate"/>
+    <text x="160" y="42" class="device-name">FortiGate primario</text>
+    <text x="160" y="65" class="device-model">FG-120G</text>
+    <use href="#ports" x="57" y="83" class="ports"/>
+  </g>
+  <g transform="translate(500 392)">
+    <rect width="320" height="112" rx="14" class="box"/>
+    <rect x="2" y="2" width="316" height="9" rx="4.5" class="accent-gate"/>
+    <text x="160" y="42" class="device-name">FortiGate secundario</text>
+    <text x="160" y="65" class="device-model">FG-120G</text>
+    <use href="#ports" x="57" y="83" class="ports"/>
+  </g>
+
+  <!-- FortiSwitch Core 1 / Core 2 -->
+  <g transform="translate(50 544)">
+    <rect width="360" height="110" rx="14" class="box"/>
+    <rect x="2" y="2" width="356" height="9" rx="4.5" class="accent-core"/>
+    <text x="180" y="42" class="device-name">FortiSwitch Core 1</text>
+    <text x="180" y="65" class="device-model">FS-348G</text>
+    <use href="#ports" x="77" y="82" class="ports"/>
+  </g>
+  <g transform="translate(470 544)">
+    <rect width="360" height="110" rx="14" class="box"/>
+    <rect x="2" y="2" width="356" height="9" rx="4.5" class="accent-core"/>
+    <text x="180" y="42" class="device-name">FortiSwitch Core 2</text>
+    <text x="180" y="65" class="device-model">FS-348G</text>
+    <use href="#ports" x="77" y="82" class="ports"/>
+  </g>
+
+  <!-- FortiSwitch PoE: highlighted -->
+  <g transform="translate(270 698)">
+    <rect width="340" height="105" rx="14" class="box-risk"/>
+    <rect x="2" y="2" width="336" height="9" rx="4.5" class="accent-poe"/>
+    <text x="170" y="43" class="device-name">FortiSwitch PoE</text>
+    <text x="170" y="67" class="device-model">FS-124G-FPOE</text>
+    <use href="#ports" x="67" y="80" class="ports"/>
+  </g>
+
+  <!-- 9 x FortiAP inside tinted block -->
+  <rect x="170" y="832" width="540" height="154" rx="20" fill="#fbeee2" stroke="#b64c2e" stroke-width="4"/>
+  <use href="#ap-icon" transform="translate(280 875) scale(1.12)"/>
+  <use href="#ap-icon" transform="translate(440 875) scale(1.12)"/>
+  <use href="#ap-icon" transform="translate(600 875) scale(1.12)"/>
+  <text x="440" y="945" class="ap-title">9 × FortiAP-241K</text>
+  <text x="440" y="970" class="ap-note">Un enlace Ethernet por AP en el esquema</text>
+
+  <!-- Borde 1 / Borde 2 / Borde 3 -->
+  <g transform="translate(240 1028)">
+    <rect width="400" height="100" rx="14" class="box"/>
+    <rect x="2" y="2" width="396" height="9" rx="4.5" class="accent-border"/>
+    <text x="200" y="43" class="device-name">FortiSwitch Borde 1</text>
+    <text x="200" y="68" class="device-note">2 uplinks · Core 1 + Core 2</text>
+    <text x="200" y="86" class="device-model">FS-148F</text>
+  </g>
+  <g transform="translate(240 1148)">
+    <rect width="400" height="100" rx="14" class="box"/>
+    <rect x="2" y="2" width="396" height="9" rx="4.5" class="accent-border"/>
+    <text x="200" y="43" class="device-name">FortiSwitch Borde 2</text>
+    <text x="200" y="68" class="device-note">Enlaces no indicados</text>
+    <text x="200" y="86" class="device-model">FS-148F</text>
+  </g>
+  <g transform="translate(240 1268)">
+    <rect width="400" height="100" rx="14" class="box"/>
+    <rect x="2" y="2" width="396" height="9" rx="4.5" class="accent-border"/>
+    <text x="200" y="43" class="device-name">FortiSwitch Borde 3</text>
+    <text x="200" y="68" class="device-note">2 uplinks · Core 1 + Core 2</text>
+    <text x="200" y="86" class="device-model">FS-148F</text>
+  </g>
+  <text x="440" y="1393" class="ap-note">Borde 2: enlaces no indicados; no se asume conexión.</text>
+
+  <!-- ============================ RIGHT CALLOUTS =========================== -->
+  <g>
+    <rect x="880" y="395" width="260" height="166" rx="20" fill="#fbf4e8" stroke="#a8782f" stroke-width="3"/>
+    <text x="902" y="431" class="call-kicker" fill="#8a5d1c">REDUNDANCIA</text>
+    <text x="902" y="461" class="call-big" fill="#271d17">Dos uplinks del</text>
+    <text x="902" y="490" class="call-big" fill="#271d17">FortiSwitch PoE</text>
+    <text x="902" y="522" class="call-small" fill="#4c3d31">Core 1 y Core 2 llegan</text>
+    <text x="902" y="542" class="call-small" fill="#4c3d31">al mismo switch PoE.</text>
+
+    <rect x="880" y="579" width="260" height="214" rx="20" fill="#b64c2e" stroke="#8f3a22" stroke-width="3"/>
+    <text x="902" y="614" class="call-kicker" fill="#ffe4ca">PUNTO ÚNICO DE FALLA</text>
+    <text x="902" y="649" class="call-big" fill="#fff8ed">Un solo</text>
+    <text x="902" y="679" class="call-big" fill="#fff8ed">FortiSwitch PoE</text>
+    <text x="902" y="709" class="call-big" fill="#fff8ed">para los 9 AP</text>
+    <text x="902" y="738" class="call-small" fill="#fff0de">Si falla, los nueve FortiAP</text>
+    <text x="902" y="758" class="call-small" fill="#fff0de">quedan sin conectividad</text>
+    <text x="902" y="778" class="call-small" fill="#fff0de">y sin alimentación.</text>
+
+    <rect x="880" y="811" width="260" height="158" rx="20" fill="#fbf4e8" stroke="#9c826c" stroke-width="2.4"/>
+    <text x="902" y="847" class="call-kicker" fill="#655447">SIN DOBLE CONECTIVIDAD</text>
+    <text x="902" y="878" class="call-big" fill="#271d17">Cada AP tiene</text>
+    <text x="902" y="907" class="call-big" fill="#271d17">1 enlace Ethernet</text>
+    <text x="902" y="933" class="call-small" fill="#4c3d31">La redundancia termina</text>
+    <text x="902" y="953" class="call-small" fill="#4c3d31">en el PoE.</text>
+  </g>
+
+  <!-- ============================ LEGEND / FOOTER ========================== -->
+  <line x1="60" y1="1450" x2="1140" y2="1450" stroke="#271d17" stroke-width="2"/>
+  <g>
+    <line x1="60" y1="1490" x2="98" y2="1490" stroke="#aa7b2c" stroke-width="5" stroke-linecap="round"/>
+    <text x="108" y="1496" class="legend">SD-WAN</text>
+
+    <line x1="255" y1="1490" x2="293" y2="1490" stroke="#2d706c" stroke-width="5" stroke-linecap="round"/>
+    <text x="303" y="1496" class="legend">Núcleo y uplinks</text>
+
+    <line x1="535" y1="1490" x2="573" y2="1490" stroke="#b64c2e" stroke-width="6" stroke-linecap="round"/>
+    <text x="583" y="1496" class="legend">PoE / acceso Wi‑Fi</text>
+
+    <line x1="840" y1="1490" x2="878" y2="1490" stroke="#9c826c" stroke-width="3" stroke-dasharray="7 6"/>
+    <text x="888" y="1496" class="legend">Sin enlace indicado</text>
+  </g>
+  <text x="60" y="1538" class="foot"><tspan font-weight="700" fill="#271d17">Correspondencia con el BOM:</tspan> Core 1/2 = 2× FS-348G · Borde 1/2/3 = 3× FS-148F · FortiSwitch PoE = FS-124G-FPOE.</text>
+  <text x="60" y="1562" class="foot">Redibujo mejorado del diagrama v2 recibido · mismos nodos, enlaces y notas · sin datos de cliente.</text>
+
+</svg>
+</body>
+</html>

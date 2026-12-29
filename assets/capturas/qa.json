@@ -1,10 +1,10 @@
 {
-  "fecha": "2026-12-28",
+  "fecha": "2026-12-29",
   "version": "1.0 · RED VIVA · Topología 3D en dos escenarios",
   "privacidad": "Caso anonimizado; sin nombre de cliente, contactos ni precios",
   "navegador": "Microsoft Edge 159.0.4402.78 headless con GPU · CDP",
   "url_publicada": "https://mrcastillof.github.io/red-viva-3d-dos-escenarios/",
-  "verificacion_estatica": { "comando": "npm run verify", "checks_ok": 119, "fallos": 0 },
+  "verificacion_estatica": { "comando": "npm run verify", "checks_ok": 139, "fallos": 0 },
   "escenarios": {
     "a": { "nombre": "Por pisos", "nodos": 18, "equipos_activos": 17, "nodos_contexto": 1, "enlaces": 19, "pasos": 4,
       "conteos_enlaces": { "wan": 2, "ha": 1, "fabric": 7, "poe": 3, "gpi": 6 },
@@ -14,16 +14,23 @@
       "hechos_clave": ["B: 2 uplinks Core a PoE", "B: 9 enlaces PoE a AP, uno por AP", "B: Borde 1 y Borde 3 con 2 uplinks cada uno", "B: Borde 2 sin enlaces indicados", "B: riesgo = un único FS-124G-FPOE para los 9 AP"] }
   },
   "qa_funcional": {
-    "ok": true, "checks_ok": 30, "checks_total": 30, "fallos": 0,
+    "ok": true, "checks_ok": 43, "checks_total": 43, "fallos": 0,
     "errores_js": 0, "errores_consola": 0, "peticiones_fallidas": 0,
     "viewport_escritorio": "1440x900", "viewport_movil": "390x844",
-    "interacciones_verificadas": ["carga A y B", "selector por clic real de escenario", "pasos por teclado y raton", "flecha derecha", "tecla A", "Espacio autoplay y pausa", "BOM modal 9 filas sin precios", "Supuestos y fuentes 7 notas", "seleccion por etiqueta", "seleccion por raycast en el canvas", "ficha PoE punto de falla", "ficha Borde 2 sin enlaces indicados", "Escape limpia seleccion", "reset a vista general", "modo compacto movil", "tocar AP oculto en movil y ver etiqueta/ficha"]
+    "interacciones_verificadas": ["carga A y B", "selector por clic real de escenario", "pasos por clic real y teclado", "flecha izquierda", "tecla numerica 1", "teclas A y B", "Espacio autoplay y pausa", "BOM modal 9 filas, 5 columnas tecnicas y sin importes", "Supuestos y fuentes 7 notas", "seleccion por clic real en etiqueta", "seleccion por toque en el canvas", "ficha PoE punto de falla", "ficha Borde 2 sin enlaces indicados", "volver a la ficha con boton y Escape", "reset a vista general", "modo compacto movil con caption dentro del viewport", "tocar AP oculto en movil y ver etiqueta/ficha", "boton Ver diagrama v2 visible y fijo en B a 1440, oculto en A", "tecla A oculta el boton y tecla B lo muestra"]
+  },
+  "qa_diagrama_v2": {
+    "ok": true, "checks_ok": 25, "checks_total": 25, "fallos": 0,
+    "errores_js": 0, "errores_consola": 0, "peticiones_fallidas": 0,
+    "escritorio": "1440x900", "movil": "390x844",
+    "verificado": ["boton oculto en A por hidden y display none", "clic real en B muestra Ver diagrama v2", "clic real abre el dialogo modal", "imagen cargada con naturalWidth 2400 y naturalHeight 3200", "titulo El diagrama v2, en limpio.", "dialogo dentro del viewport", "ancho <=1080", "lamina desplazable con overflow auto", "enlaces a lamina mejorada y original recibido con target blank y noopener", "flecha no cambia el paso con el dialogo abierto", "cerrar con boton, Escape y clic en el fondo", "al volver a A el boton se oculta", "dialogo contenido y con scroll en 1440x900, 1280x800, 1024x768, 768x1024, 390x844 y 320x700", "cero errores JS, consola y peticiones"],
+    "evidencia": { "png": "assets/referencia/diseno-v2-mejorado.png", "dimensiones": "2400x3200", "fuente": "source/diagrama-v2-mejorado.html", "original": "assets/referencia/diseno-v2.png" }
   },
   "barrido": {
     "combinaciones": 54, "anchos": ["1440x900", "1280x800", "1024x768", "768x1024", "390x844", "320x700"],
     "descripcion": "2 escenarios × todos sus pasos (4+5) × 6 anchos",
-    "resultado": "0 nodos activos fuera de viewport, 0 solapes de etiquetas activas, 0 choques con chips HUD visibles, 0 alertas sobre etiquetas activas, 0 overflow horizontal",
-    "notas": "En <=620 los AP tienen etiqueta oculta hasta seleccionar; se comprueba que se puede tocar en el canvas y aparece su etiqueta."
+    "resultado": "0 nodos activos fuera de viewport, 0 solapes de etiquetas activas, 0 choques con chips HUD, caption o alerta visibles, 0 alertas o captions fuera del viewport, 0 overflow horizontal",
+    "notas": "En <=620 los AP tienen etiqueta oculta hasta seleccionar; se comprueba que se puede tocar en el canvas y aparece su etiqueta. En <=350 el caption oculta solo su subtitulo para no tapar las etiquetas de borde; el texto completo sigue en la historia."
   },
   "qa_live_github_pages": {
     "ok": true, "checks_ok": 10, "checks_total": 10, "fallos": 0,
@@ -44,5 +51,5 @@
     "nota": "medicion de escritorio 1440x900 DPR1; variable segun GPU y carga del sistema"
   },
   "recursos": { "remotos": 0, "glb_edificio": false, "modelos_3d": "procedurales con Three.js local", "fuentes": "locales WOFF2 con licencias OFL" },
-  "capturas": ["01-escenario-a.png", "02-escenario-b.png", "03-riesgo-b.png", "04-bordes-b.png", "05-poe-a.png", "06-bom-modal.png", "07-fuentes-modal.png", "08-movil-a.png", "09-movil-b.png", "contact-sheet.png"]
+  "capturas": ["01-escenario-a.png", "02-escenario-b.png", "03-riesgo-b.png", "04-bordes-b.png", "05-poe-a.png", "06-bom-modal.png", "07-fuentes-modal.png", "08-movil-a.png", "09-movil-b.png", "10-diagrama-v2-modal.png", "contact-sheet.png"]
 }

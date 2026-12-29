@@ -25,8 +25,10 @@ const required = [
   'assets/fonts/atkinson-hyperlegible-next-latin.woff2', 'assets/fonts/atkinson-hyperlegible-next-latin-ext.woff2',
   'assets/fonts/OFL-BricolageGrotesque.txt', 'assets/fonts/OFL-InstrumentSerif.txt', 'assets/fonts/OFL-AtkinsonHyperlegibleNext.txt',
   'vendor/three.module.js', 'vendor/LICENSE-three.txt', 'vendor/jsm/controls/OrbitControls.js',
-  'assets/referencia/diseno-v2.png', 'assets/capturas/01-escenario-a.png', 'assets/capturas/02-escenario-b.png',
-  'assets/capturas/03-riesgo-b.png', 'assets/capturas/04-bordes-b.png', 'assets/capturas/contact-sheet.png',
+  'assets/referencia/diseno-v2.png', 'assets/referencia/diseno-v2-mejorado.png', 'source/diagrama-v2-mejorado.html',
+  'assets/capturas/01-escenario-a.png', 'assets/capturas/02-escenario-b.png',
+  'assets/capturas/03-riesgo-b.png', 'assets/capturas/04-bordes-b.png', 'assets/capturas/10-diagrama-v2-modal.png',
+  'assets/capturas/contact-sheet.png',
   'scripts/verificar.mjs'
 ];
 for (const f of required) ok(exists(f), `archivo requerido: ${f}`);
@@ -86,7 +88,7 @@ ok(ESCENARIOS[1].pasos.some(p => p.id === 'riesgo' && p.tags.includes('1 enlace 
 ok(NOTAS.some(n => n.includes('no doble conectividad')) && NOTAS.some(n => n.includes('no se asume conexión')), 'NOTAS: límites de fidelidad v2 documentados');
 
 // 6. Sitio autocontenido, privado y sin recursos remotos.
-const propios = ['index.html', 'styles.css', 'topologia.css', 'app.js', 'datos.js', 'serve.mjs', 'README.md', 'PRODUCT.md', 'DESIGN.md', 'package.json'];
+const propios = ['index.html', 'styles.css', 'topologia.css', 'app.js', 'datos.js', 'serve.mjs', 'README.md', 'PRODUCT.md', 'DESIGN.md', 'package.json', 'source/diagrama-v2-mejorado.html'];
 const joined = propios.filter(exists).map(text).join('\n');
 ok(!/<script[^>]+src=["']https?:/i.test(text('index.html')), 'index.html: sin scripts remotos');
 ok(!/<link[^>]+href=["']https?:/i.test(text('index.html')), 'index.html: sin hojas remotas');
@@ -105,6 +107,17 @@ for (const font of ['Bricolage Grotesque', 'Instrument Serif', 'Atkinson Hyperle
 ok(text('index.html').includes('./topologia.css'), 'index.html carga la capa propia de topología');
 ok(text('app.js').includes('PlaneGeometry') && text('app.js').includes('TubeGeometry') && text('app.js').includes('QuadraticBezierCurve3'), 'topología 3D real: nodos, tubos y curvas en Three.js');
 const ref = read('assets/referencia/diseno-v2.png'); ok(ref.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10])), 'referencia v2 es un PNG real');
+const refMejorada = read('assets/referencia/diseno-v2-mejorado.png');
+ok(refMejorada.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10])), 'referencia v2 mejorada es un PNG real');
+ok(refMejorada.readUInt32BE(16) === 2400 && refMejorada.readUInt32BE(20) === 3200, 'referencia v2 mejorada mide 2400×3200');
+ok(text('source/diagrama-v2-mejorado.html').includes('<svg') && !/url\(\s*["']?https?:|@import\s+(url\()?["']?https?:/i.test(text('source/diagrama-v2-mejorado.html')), 'lámina mejorada es SVG local, sin recursos remotos');
+ok(!/\b(?:src|href)\s*=\s*["']https?:|url\(\s*["']?https?:/i.test(text('source/diagrama-v2-mejorado.html')), 'lámina mejorada sin recursos ni enlaces externos');
+ok(text('index.html').includes('id="btnDiagram"') && text('index.html').includes('id="diagramDialog"') && text('index.html').includes('id="btnDiagramClose"'), 'botón y diálogo del diagrama v2 en index.html');
+ok(text('index.html').includes('./assets/referencia/diseno-v2-mejorado.png') && text('index.html').includes('./assets/referencia/diseno-v2.png'), 'diálogo enlaza la lámina mejorada y el original recibido');
+ok(text('index.html').includes('id="i-image"'), 'icono local de imagen en el sprite SVG');
+ok(text('app.js').includes('initDiagramDialog') && text('app.js').includes('openDiagram') && text('app.js').includes('closeDiagram'), 'app.js: diálogo del diagrama y API de QA');
+ok(text('app.js').includes("$('#btnDiagram').hidden = id !== 'b'"), 'el botón del diagrama se muestra solo en el escenario B');
+for (const label of ['9 × FortiAP-241K', 'Un solo', 'FortiSwitch PoE', 'Borde 2', 'Enlaces no indicados', 'ISP 1', 'ISP 2', 'FS-124G-FPOE']) ok(text('source/diagrama-v2-mejorado.html').includes(label), `lámina mejorada conserva: ${label}`);
 console.log(`\nReferencia v2: ${ref.length} bytes · BOM: ${BOM.length} líneas · A: ${NODOS_A.length} nodos/${ENLACES_A.length} enlaces · B: ${NODOS_B.length} nodos/${ENLACES_B.length} enlaces`);
 
 for (const line of checks) console.log(line);

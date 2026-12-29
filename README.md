@@ -101,6 +101,7 @@ en atlas de topología.
 | Volver a la ficha | Enlace **← Volver a la ficha del escenario** o `Esc` |
 | Reiniciar vista | **Vista general** |
 | BOM y fuentes | **BOM completo**, **Ver las 9 líneas del BOM**, **Supuestos, fuentes y límites** |
+| Diagrama v2 (solo B) | Botón **Ver diagrama v2** en la ficha rápida: abre la lámina mejorada y los enlaces al PNG y al original recibido |
 
 Los cinco pasos de B son `Mapa → SD-WAN → Núcleo → Riesgo → Bordes`. Los cuatro de A son `Mapa → Núcleo →
 Acceso → PoE / riesgo`. Al cambiar de paso, los nodos fuera de foco se atenúan; los enlaces activos permanecen
@@ -117,7 +118,21 @@ etiqueta y su ficha.
   direccionamiento, puertos concretos, radios ni configuración. No hay precios ni datos del cliente.
 
 La lista completa de supuestos está dentro de la demo (**Supuestos, fuentes y límites**) y en `datos.js`.
-El insumo B anonimizado está en [`assets/referencia/diseno-v2.png`](assets/referencia/diseno-v2.png).
+El insumo B anonimizado está en [`assets/referencia/diseno-v2.png`](assets/referencia/diseno-v2.png), y su
+redibujo en `assets/referencia/diseno-v2-mejorado.png`.
+
+## Diagrama v2 mejorado (evidencia)
+
+El diagrama v2 recibido se redibujó como lámina vectorial a **2400×3200** sin cambiar nodos, enlaces ni notas:
+se aclaró la jerarquía, se rotularon los modelos del BOM y se destacó el riesgo del único FortiSwitch PoE para
+los nueve FortiAP-241K. El **escenario B** añade el botón **Ver diagrama v2** en la ficha rápida; abre un
+diálogo con la lámina completa, un enlace al PNG y otro al original recibido. En A el botón no se muestra.
+
+- Lámina: [`assets/referencia/diseno-v2-mejorado.png`](assets/referencia/diseno-v2-mejorado.png)
+- Fuente editable: [`source/diagrama-v2-mejorado.html`](source/diagrama-v2-mejorado.html) (SVG con fuentes locales)
+- Original recibido: [`assets/referencia/diseno-v2.png`](assets/referencia/diseno-v2.png)
+
+![Modal del diagrama v2 mejorado](assets/capturas/10-diagrama-v2-modal.png)
 
 ## Arquitectura
 
@@ -130,6 +145,8 @@ El insumo B anonimizado está en [`assets/referencia/diseno-v2.png`](assets/refe
 | `datos.js` | **Fuente única editable:** BOM, totales, servicios, notas, nodos, enlaces y pasos de A y B. |
 | `assets/fonts/` | Bricolage Grotesque, Instrument Serif y Atkinson Hyperlegible Next (WOFF2 + OFL). |
 | `assets/referencia/diseno-v2.png` | Diagrama v2 recibido como imagen (nombre de archivo anonimizado). |
+| `assets/referencia/diseno-v2-mejorado.png` | Redibujo fiel a 2400×3200, usado por el botón de evidencia del escenario B. |
+| `source/diagrama-v2-mejorado.html` | Lámina vectorial editable que genera la imagen mejorada. |
 | `assets/capturas/` | Capturas reales de QA, modal, móvil, hoja de contacto y `qa.json`. |
 | `vendor/` | Three.js r169 y add-ons locales (MIT). |
 | `serve.mjs` | Servidor estático local sin dependencias. |
@@ -152,13 +169,14 @@ npm run verify      # integridad: BOM, topologías, enlaces, privacidad y autoco
 
 También funciona con `python -m http.server 4173` dentro de la carpeta. Debe abrirse por HTTP, no `file://`.
 
-- `npm run verify`: **119 verificaciones OK, 0 fallos**.
-- QA funcional real (Edge 159 headless + CDP, 1440×900 y 390×844): **30/30**, 0 errores JS/consola/peticiones.
+- `npm run verify`: **139 verificaciones OK, 0 fallos**.
+- QA funcional real (Edge 159 headless + CDP, 1440×900 y 390×844): **43/43**; QA del diagrama v2: **25/25**;
+  0 errores JS/consola/peticiones.
 - Barrido de **54 combinaciones** (2 escenarios × todos sus pasos × 6 anchos: 1440, 1280, 1024, 768, 390, 320):
-  **0 recortes, 0 solapes activos, 0 choques con chips/HUD**.
+  **0 recortes, 0 solapes activos, 0 choques con chips/HUD, caption o alertas**.
 - Rendimiento en reposo: **58–60 fps** en Edge headless con GPU a 1440×900; 115–135 draw calls y
   ~20–30 k triángulos según escenario. Sin postproceso pesado.
-- QA contra la URL publicada: **10/10**, título, fuentes, ambos escenarios, paso Riesgo, modal BOM, notas y móvil.
+- QA contra la URL publicada: se repite tras cada publicación (botón de diagrama, carga 2400×3200, enlaces y cierre).
 - Evidencias: [`assets/capturas/qa.json`](assets/capturas/qa.json) · [`contact-sheet.png`](assets/capturas/contact-sheet.png).
 
 ![RED VIVA · recorrido completo](assets/capturas/contact-sheet.png)

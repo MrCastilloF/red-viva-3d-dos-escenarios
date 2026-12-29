@@ -94,6 +94,9 @@ dispositivos de papel y tinta, con historia, riesgo y evidencia dibujada.
 - `prefers-reduced-motion` acorta transiciones y elimina tweens no esenciales.
 - Teclado: `1–5` pasos, `←/→`, `A/B`, `Espacio` reproduce/pausa salvo foco en botón, `Esc` limpia selección o
   vuelve al inicio. `aria-live` en historia y alertas.
+- **Evidencia B:** botón «Ver diagrama v2» fijado junto al BOM en la ficha; abre un diálogo nativo con la lámina
+  redibujada (2400×3200) y enlaces al PNG y al original. En A permanece oculto. En ≤900 px los botones de la ficha
+  dejan de ser fijos para no tapar contenido.
 
 ## Fidelidad de datos y anti-invención
 
@@ -108,8 +111,10 @@ dispositivos de papel y tinta, con historia, riesgo y evidencia dibujada.
 ## Verificación y mantenimiento
 
 - `npm run verify` → integridad de BOM, datos de ambos grafos, privacidad, fuentes y autocontenido.
-- QA Edge 159 headless: 30/30 funcional; barrido 54 combinaciones (escenario × paso × 6 anchos): 0 problemas;
-  0 errores JS/consola/peticiones. Detalle en `assets/capturas/qa.json`.
+- QA Edge 159 headless: 43/43 funcional + 25/25 del diagrama v2; barrido 54 combinaciones (escenario × paso ×
+  6 anchos): 0 problemas; 0 errores JS/consola/peticiones; 139 verificaciones estáticas. Detalle en `qa.json`.
+- En 320 px el caption compacto oculta solo su subtítulo para no tapar las etiquetas de borde; el texto completo
+  permanece en el panel de historia.
 - Impeccable `shape`/`typeset`: mundo editorial claro con tipos a gran escala y jerarquía de tres voces; la
   dirección hereda el pin del usuario. Cumple piso de 11px, contraste AA, foco visible, reduced motion.
 - No cambiar la topología B por estética: primero `datos.js`, luego `npm run verify`.

@@ -136,7 +136,10 @@
           <p class="scope-lead" id="scopeLead">Toca una etiqueta o un equipo para ver su papel en este escenario.</p>
           <div class="scope-flow" id="scopeFlow" aria-hidden="true"><span>MISMO BOM</span><i></i><span>DOS LECTURAS</span></div>
           <dl class="facts" id="factList"></dl>
-          <button class="btn bom-btn" id="btnBom" type="button"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg><span>Ver las 9 líneas del BOM</span></button>
+          <div class="scope-actions">
+            <button class="btn diagram-btn" id="btnDiagram" type="button" hidden aria-haspopup="dialog" aria-controls="diagramDialog" title="Abrir el diagrama v2 mejorado" aria-label="Ver diagrama v2 mejorado"><svg class="ico" aria-hidden="true"><use href="#i-image"/></svg><span>Ver diagrama v2</span></button>
+            <button class="btn bom-btn" id="btnBom" type="button"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg><span>Ver las 9 líneas del BOM</span></button>
+          </div>
           <p class="micro" id="scopeFoot">Datos del BOM v1.0. La topología es una lectura conceptual, no un plano de implementación.</p>
         </section>
 
@@ -192,6 +195,29 @@
     </div>
   </dialog>
 
+  <dialog class="bom-dialog diagram-dialog" id="diagramDialog" aria-labelledby="diagramTitle">
+    <div class="bom-dialog-head">
+      <div>
+        <p class="eyebrow"><span></span>ESCENARIO B · EVIDENCIA REDIBUJADA</p>
+        <h2 id="diagramTitle">El diagrama v2, en limpio.</h2>
+        <p class="bom-lead">El diagrama recibido, redibujado a alta resolución con la tipografía de RED VIVA. Se respetaron nodos, enlaces y notas de riesgo; se mejoró la lectura.</p>
+      </div>
+      <button class="btn ghost" id="btnDiagramClose" type="button" aria-label="Cerrar diagrama v2">Cerrar ✕</button>
+    </div>
+    <div class="diagram-scroll">
+      <figure class="diagram-figure">
+        <img src="./assets/referencia/diseno-v2-mejorado.png" width="1200" height="1600" alt="Diagrama mejorado del diseño v2: dos ISP por SD-WAN a dos FortiGate; ambos FortiGate a los dos FortiSwitch Core; los Core se enlazan entre sí, llevan dos uplinks al único FortiSwitch PoE y dos uplinks a Borde 1 y a Borde 3; el PoE conecta los 9 FortiAP-241K con un enlace Ethernet por AP; Borde 2 no tiene enlaces indicados.">
+        <figcaption class="diagram-caption">
+          <p>Mismo contenido del diagrama v2: se aclaró la jerarquía, se rotularon los modelos del BOM y se destacó el riesgo del único FortiSwitch PoE. No se añadieron enlaces.</p>
+          <div class="diagram-links">
+            <a class="diagram-link" href="./assets/referencia/diseno-v2-mejorado.png" target="_blank" rel="noopener">Ver lámina completa ↗</a>
+            <a class="diagram-link" href="./assets/referencia/diseno-v2.png" target="_blank" rel="noopener">Ver original recibido ↗</a>
+          </div>
+        </figcaption>
+      </figure>
+    </div>
+  </dialog>
+
   <svg class="svg-defs" aria-hidden="true">
     <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5Z" fill="currentColor"/></symbol>
     <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></symbol>
@@ -201,6 +227,7 @@
     <symbol id="i-orbit" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9" ry="4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/></symbol>
     <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v6c0 4.4 3.2 8 7.5 9 4.3-1 7.5-4.6 7.5-9V6L12 3Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m9 12 2.2 2.2L15.5 10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="8.2" cy="9.4" r="1.4" fill="currentColor"/><path d="m4 17 5.4-5 4 3.4 3.8-3.7L20 15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   </svg>
   <noscript><p class="noscript">Esta demo necesita JavaScript para dibujar la topología 3D.</p></noscript>
   <script>

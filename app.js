@@ -637,6 +637,7 @@ function setScenario(id, { instant = false } = {}) {
   current = worlds[id];
   setWorldVisibility(id);
   document.body.dataset.scenario = id;
+  $('#btnDiagram').hidden = id !== 'b';
   updateScenarioButtons(); renderLegend(current.esc); buildTimeline();
   updateStoryUI(!instant);
   updateTimelineUI();
@@ -713,6 +714,14 @@ function initNotesDialog() {
   dialog.addEventListener('click', ev => { if (ev.target === dialog) dialog.close(); });
 }
 
+function initDiagramDialog() {
+  const dialog = $('#diagramDialog');
+  const open = () => { stopPlayback(); if (!dialog.open) dialog.showModal(); };
+  $('#btnDiagram').addEventListener('click', open);
+  $('#btnDiagramClose').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', ev => { if (ev.target === dialog) dialog.close(); });
+}
+
 function bindControls() {
   timelineEl.addEventListener('click', ev => {
     const b = ev.target.closest('.timeline-item'); if (!b) return;
@@ -724,7 +733,7 @@ function bindControls() {
   scopePanel.addEventListener('click', ev => { if (ev.target.closest('#btnClearSel')) clearSelection(); });
 
   window.addEventListener('keydown', ev => {
-    if ($('#bomDialog').open || $('#notesDialog').open) return;
+    if ($('#bomDialog').open || $('#notesDialog').open || $('#diagramDialog').open) return;
     const sobreControl = ev.target instanceof Element && ev.target.closest('button, a, input, select, textarea, [contenteditable]');
     if (sobreControl && (ev.code === 'Space' || ev.key === 'Enter')) return;
     if (ev.key === 'Escape') {
@@ -839,6 +848,8 @@ window.__DEMO__ = {
   closeBom() { const d = $('#bomDialog'); if (d.open) d.close(); },
   openNotes() { const d = $('#notesDialog'); if (!d.open) d.showModal(); },
   closeNotes() { const d = $('#notesDialog'); if (d.open) d.close(); },
+  openDiagram() { stopPlayback(); const d = $('#diagramDialog'); if (!d.open) d.showModal(); },
+  closeDiagram() { const d = $('#diagramDialog'); if (d.open) d.close(); },
   getRenderInfo() { return { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures }; },
   nodeScreen(id) { const rec = current?.nodes.get(id); if (!rec) return null; const n = rec.def; const v = new THREE.Vector3(n.x, n.y, n.z).project(camera); const r = canvas.getBoundingClientRect(); return { x: r.left + (v.x * .5 + .5) * r.width, y: r.top + (-v.y * .5 + .5) * r.height }; },
   inspect() { return { scenario: state.scenarioId, step: state.step, stepCount: current?.esc.pasos.length || 0, nodes: current?.esc.nodos.length || 0, edges: current?.esc.enlaces.length || 0, selectedNode: state.selectedNode, playing: state.playing, bomRows: BOM.length, canvas: renderer ? [renderer.domElement.width, renderer.domElement.height] : [0,0] }; }
@@ -852,6 +863,7 @@ function boot() {
     bindControls();
     initBomModal();
     initNotesDialog();
+    initDiagramDialog();
     setScenario('a', { instant: true });
     state.ready = true;
     window.__DEMO__.ready = true;

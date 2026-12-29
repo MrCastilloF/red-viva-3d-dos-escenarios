@@ -24,7 +24,7 @@ A conceptual 3D topology atlas with two authored scenarios. It is not a building
 
 ## Operating Context
 
-Single static page on GitHub Pages. The visitor switches scenarios (A / B), moves through a short guided reading with four or five steps, orbits, zooms and clicks device labels or meshes. A complete BOM and a sources-and-assumptions sheet open as native dialogs. The page is a shareable pre-sales instrument, not an internal tool.
+Single static page on GitHub Pages. The visitor switches scenarios (A / B), moves through a short guided reading with four or five steps, orbits, zooms and clicks device labels or meshes. A complete BOM, a sources-and-assumptions sheet and, in scenario B, the redrawn v2 evidence diagram open as native dialogs. The page is a shareable pre-sales instrument, not an internal tool.
 
 ## Capabilities and Constraints
 
@@ -45,6 +45,7 @@ Single static page on GitHub Pages. The visitor switches scenarios (A / B), move
 
 - Cloned public repo `MrCastilloF/edificio-vivo-3d-bom-completo` (HEAD 0922a19) for the curated BOM v1.0 and inherited assumptions.
 - Incoming diagram image, anonymised as `assets/referencia/diseno-v2.png`, 371×549, title "Topología de red y conectividad Wi-Fi".
+- Redrawn evidence plate `assets/referencia/diseno-v2-mejorado.png` (2400×3200), generated from the editable SVG `source/diagrama-v2-mejorado.html`. Same nodes, links and notes; improved hierarchy, BOM model labels and highlighted PoE risk. No client identity.
 - User notes transcribed in the brief: FortiGate = WAN security and connectivity; FortiSwitch Core = distribution and redundant links; FortiSwitch PoE = connectivity for nine FortiAP-241K; FortiAP = independent access points; one PoE switch is a single point of failure; uplink redundancy of the PoE switch is not per-AP dual connectivity.
 - Previous editorial redesign (`edificio-vivo-3d-revista`) for tokens, type stack and verified accessibility lessons.
 - No real floor plans, client names, IP/VLAN plan, prices or validated final design exist. None may be invented.
@@ -59,4 +60,4 @@ Single static page on GitHub Pages. The visitor switches scenarios (A / B), move
 
 ## Accessibility & Inclusion
 
-Keyboard-operable playback and steps (`1–5`, arrows, A/B, Space when focus is not on a button), Escape selection/reset, native modal dialogs, live story region, `aria-pressed` on scenario labels, buttons with aria-labels, visible focus, reduced-motion support, responsive at 320–1440 px. On mobile AP labels are hidden in the initial map and appear when the AP is selected; every AP can still be picked on the canvas. Body copy ≥11px, AA contrast.
+Keyboard-operable playback and steps (`1–5`, arrows, A/B, Space when focus is not on a button), Escape selection/reset, native modal dialogs (BOM, sources, and the v2 evidence diagram shown only in B), live story region, `aria-pressed` on scenario labels, buttons with aria-labels, visible focus, reduced-motion support, responsive at 320–1440 px. On mobile AP labels are hidden in the initial map and appear when the AP is selected; every AP can still be picked on the canvas. Body copy ≥11px, AA contrast.
